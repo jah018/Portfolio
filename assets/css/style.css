@@ -299,6 +299,12 @@ img {
 .projektafrunding h2 { margin-bottom: 20px; }
 .projektafrunding p { max-width: 810px; margin-inline: auto; }
 .projektafrunding .knap { margin-top: 60px; }
+.musikkreditering {
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
 
 .sidefod { background: var(--groen); color: var(--creme); }
 .sidefod__indhold {
