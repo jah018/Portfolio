@@ -242,14 +242,25 @@ img {
 .kontaktkort h3 { margin-block: 20px 26px; }
 
 /* Projektsider */
-.projekthelt__indhold { min-height: 500px; align-items: center; padding-block: 30px; }
-.projekthelt__indhold > div { align-self: start; padding-top: 8px; }
+.projekthelt__indhold {
+  min-height: 500px;
+  grid-template-areas: "tilbage billede" "tekst billede";
+  grid-template-rows: auto 1fr;
+  row-gap: 0;
+  padding-block: 30px;
+}
+.projekthelt__tilbage { grid-area: tilbage; padding-top: 8px; }
+.projekthelt__tekst { grid-area: tekst; align-self: start; }
 .projekthelt h1 { margin-top: 44px; }
 .projekthelt p { margin-top: 20px; }
 .projekthelt p:last-child { max-width: 630px; }
 .projekttype { font-size: 1.25rem; font-weight: 500; }
 .tilbage { font-size: 1rem; }
-.projekthelt img { justify-self: center; border-radius: 20px; }
+.projekthelt img {
+  grid-area: billede;
+  place-self: center;
+  border-radius: 20px;
+}
 .projekthelt--groenne img { width: 304px; }
 .projekthelt--billigstyling img { width: 247.5px; }
 
@@ -320,7 +331,7 @@ img {
   .intro__indhold { grid-template-columns: minmax(0, 1fr) minmax(0, 36%); min-height: auto; }
   .intro__tekst { padding-top: 0; }
   .intro--forside .intro__indhold, .projekthelt__indhold, .projektbeskrivelse { min-height: auto; }
-  .projekthelt__indhold > div { padding-top: 0; }
+  .projekthelt__tilbage { padding-top: 0; }
   .projekthelt h1 { margin-top: 24px; }
   .vaerktoejsgitter { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sidefod__indhold { font-size: 1rem; }
@@ -350,6 +361,11 @@ img {
   .projektkort { padding: 16px; }
   .kontaktkort { min-height: auto; padding: 26px 16px; }
   .projektbeskrivelse, .projekthelt__indhold { gap: 30px; }
+  .projekthelt__indhold {
+    grid-template-areas: "tilbage" "billede" "tekst";
+    grid-template-rows: auto;
+  }
+  .projekthelt h1 { margin-top: 0; }
   .procesgitter, .proces--groenne .procesgitter { gap: 36px; margin-top: 28px; }
   .proces--madglaede .procesbillede {
     aspect-ratio: auto;
