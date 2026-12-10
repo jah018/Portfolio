@@ -178,7 +178,7 @@ img {
 
 .egenskaber--forside { font-size: 1rem; line-height: 1.35; }
 .egenskaber--forside .tre-kolonner { margin-top: 38px; gap: 40px; }
-.egenskaber--forside .ikon { width: auto; height: 44px; }
+.egenskaber--forside .ikon, .vaerktoejsgitter__kamera { width: auto; height: 44px; }
 /* Penslens SVG har 2 px luft langs hver kant. */
 .egenskaber--forside .ikon[src$="paintbrush.svg"] { transform: scale(1.09); }
 .egenskaber--forside h3 { margin-block: 20px 16px; }
@@ -186,21 +186,32 @@ img {
 
 .vaerktoejer, .projektoversigt, .kontaktoplysninger, .ambitioner { text-align: center; }
 
-.vaerktoejer { padding-block: 48px 56px; }
+.vaerktoejer { padding-block: 48px 30px; }
+.vaerktoejer h2 { min-height: 50px; }
 
 .vaerktoejsgitter {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 24px;
-  margin: 58px 0 0;
+  margin: 52px 0 0;
   padding: 0;
   list-style: none;
   font-size: 1rem;
-  line-height: 1.3;
+  font-weight: 500;
+  line-height: 1.25;
 }
 
-.vaerktoejsgitter img { margin: 0 auto 16px; }
-.vaerktoejsgitter span { display: block; max-width: 130px; margin-inline: auto; }
+.vaerktoejsgitter li {
+  display: grid;
+  grid-template-rows: 64px auto;
+  justify-items: center;
+  gap: 16px;
+}
+
+.vaerktoejsgitter img { align-self: center; width: auto; }
+.vaerktoejsgitter__kamera { transform: translateY(-3px); }
+.vaerktoejsgitter__video { transform: translateY(-6px); }
+.vaerktoejsgitter span { min-height: 32px; }
+.vaerktoejsgitter__kamera + span { max-width: 110px; }
 
 .projektoversigt { padding-block: 48px 58px; }
 
@@ -339,7 +350,7 @@ img {
   .intro--forside .intro__indhold, .projekthelt__indhold, .projektbeskrivelse { min-height: auto; }
   .projekthelt__tilbage { padding-top: 0; }
   .projekthelt h1 { margin-top: 24px; }
-  .vaerktoejsgitter { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vaerktoejsgitter { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .sidefod__indhold { font-size: 1rem; }
 }
 
@@ -363,7 +374,11 @@ img {
   .intro__billede { width: min(100%, 350px); justify-self: center; }
   .egenskaber .tre-kolonner { gap: 32px; margin-top: 28px; }
   .egenskaber h3 { margin-block: 14px 8px; }
+  .vaerktoejer h2 { min-height: 0; }
   .vaerktoejsgitter, .kontaktgitter { margin-top: 28px; }
+  .vaerktoejsgitter { max-width: 348px; margin-inline: auto; }
+  .vaerktoejsgitter__kamera { transform: translateY(-9px); }
+  .vaerktoejsgitter__video { transform: none; }
   .projektkort { padding: 16px; }
   .kontaktkort { min-height: auto; padding: 26px 16px; }
   .projektbeskrivelse, .projekthelt__indhold { gap: 30px; }
