@@ -178,7 +178,7 @@ img {
 
 .egenskaber--forside { font-size: 1rem; line-height: 1.35; }
 .egenskaber--forside .tre-kolonner { margin-top: 38px; gap: 40px; }
-.egenskaber--forside .ikon, .vaerktoejsgitter__kamera { width: auto; height: 44px; }
+.egenskaber--forside .ikon { width: auto; height: 44px; }
 /* Penslens SVG har 2 px luft langs hver kant. */
 .egenskaber--forside .ikon[src$="paintbrush.svg"] { transform: scale(1.09); }
 .egenskaber--forside h3 { margin-block: 20px 16px; }
@@ -207,9 +207,7 @@ img {
   gap: 16px;
 }
 
-.vaerktoejsgitter img { align-self: center; width: auto; }
-.vaerktoejsgitter__kamera { transform: translateY(-3px); }
-.vaerktoejsgitter__video { transform: translateY(-6px); }
+.vaerktoejsgitter img { align-self: center; }
 .vaerktoejsgitter span { min-height: 32px; }
 .vaerktoejsgitter__kamera + span { max-width: 110px; }
 
@@ -377,8 +375,6 @@ img {
   .vaerktoejer h2 { min-height: 0; }
   .vaerktoejsgitter, .kontaktgitter { margin-top: 28px; }
   .vaerktoejsgitter { max-width: 348px; margin-inline: auto; }
-  .vaerktoejsgitter__kamera { transform: translateY(-9px); }
-  .vaerktoejsgitter__video { transform: none; }
   .projektkort { padding: 16px; }
   .kontaktkort { min-height: auto; padding: 26px 16px; }
   .projektbeskrivelse, .projekthelt__indhold { gap: 30px; }
@@ -429,6 +425,19 @@ img {
     animation: fade-in 1.1s ease-out both;
   }
 }
+@keyframes rul-ind {
+  from { opacity: 0; translate: 0 15px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .afventer-rul:not(:focus-within) { opacity: 0; }
+  .rul-ind { animation: rul-ind 600ms ease-out backwards; }
+  .projektkort.rul-ind:nth-child(2) { animation-delay: 100ms; }
+  .projektkort.rul-ind:nth-child(3) { animation-delay: 200ms; }
+  .projektkort.rul-ind:nth-child(4) { animation-delay: 300ms; }
+}
+
 /* Animeret navigation */
 .hovedmenu a {
   position: relative;
